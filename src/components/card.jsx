@@ -3,7 +3,7 @@ function Card({card}) {
         <div className = "cardHolder">
             <div className="card-front">
                 <button className="card">
-                    <p className={card.name}>{card.name}</p>
+                    <p className= "class-name">{card.name}</p>
                     <img 
                         src={card.image} 
                         alt={card.name} 
