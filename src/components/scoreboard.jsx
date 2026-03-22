@@ -1,8 +1,11 @@
-function Scoreboard() {
+import { useState } from "react";
+
+function Scoreboard({currScore, bestScore}) {
+
     return (
         <div className="scoreboard">
-            <p>Best Score:</p>
-            <p>Current Score:</p>
+            <p>Best Score: {bestScore}</p>
+            <p>Current Score: {currScore}</p>
         </div>
     )
 }

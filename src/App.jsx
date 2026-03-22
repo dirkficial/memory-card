@@ -1,4 +1,3 @@
-import Card from "./components/card.jsx";
 import Scoreboard from "./components/scoreboard.jsx";
 import CardGrid from "./components/cardgrid.jsx";
 import { useEffect, useState } from "react";
@@ -19,6 +18,8 @@ import { useEffect, useState } from "react";
 function App() {
 
     const [cards, setCards] = useState([]);
+    const [clickedIds, setClickedIds] = useState([]);
+    const [bestScore, setBestScore] = useState(0);
 
     useEffect(() => {
         async function loadPokemon() {
@@ -35,6 +36,21 @@ function App() {
         loadPokemon();
     }, []);
 
+    function onClick(card) {
+        let score = clickedIds.length
+        if (clickedIds.includes(card.id)) {
+            setClickedIds([]);
+            score = 0;
+        } else {
+            setClickedIds([...clickedIds, card.id]);
+            score += 1;
+        }
+        if (score > bestScore) {
+            setBestScore(score);
+        }
+    }
+
+    // Helper Function 
     function shuffle(array) {
         for (let i = array.length - 1; i > 0; i--) {
             const random = Math.floor(Math.random() * (i + 1));
@@ -46,8 +62,8 @@ function App() {
 
     return (
         <div>
-            <Scoreboard />
-            <CardGrid cards={cards} />
+            <Scoreboard currScore={clickedIds.length} bestScore={bestScore}/>
+            <CardGrid cards={cards} onClick={onClick}/>
         </div>
     )
 }

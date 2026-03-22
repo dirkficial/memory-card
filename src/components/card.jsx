@@ -1,8 +1,8 @@
-function Card({card}) {
+function Card({card, onClick}) {
     return (
         <div className = "cardHolder">
             <div className="card-front">
-                <button className="card">
+                <button className="card" onClick={() => onClick(card)}>
                     <p className= "class-name">{card.name}</p>
                     <img 
                         src={card.image} 
