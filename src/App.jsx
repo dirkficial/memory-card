@@ -16,12 +16,6 @@ import { useEffect, useState } from "react";
         }
     }
 
-const DUMMY_CARDS = [
-    { id: 1, name: "Pikachu", image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" },
-    { id: 2, name: "Charmander", image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" },
-    { id: 3, name: "Bulbasaur", image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" },
-];
-
 function App() {
 
     const [cards, setCards] = useState([]);
@@ -36,10 +30,19 @@ function App() {
                 name: p.name,
                 image: p.sprites.front_default
             }));
-            setCards(cardData);
+            setCards(shuffle(cardData));
         }
         loadPokemon();
     }, []);
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const random = Math.floor(Math.random() * (i + 1));
+
+            [array[i], array[random]] = [array[random], array[i]];
+        }
+        return array;
+    }
 
     return (
         <div>
