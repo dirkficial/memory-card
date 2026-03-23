@@ -4,8 +4,8 @@ function Scoreboard({currScore, bestScore}) {
 
     return (
         <div className="scoreboard">
-            <p>Best Score: {bestScore}</p>
-            <p>Current Score: {currScore}</p>
+            <p>Best Score: <b>{bestScore}</b></p>
+            <p>Current Score: <b>{currScore}</b></p>
         </div>
     )
 }
